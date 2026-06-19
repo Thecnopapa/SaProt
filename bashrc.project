@@ -25,8 +25,8 @@ SCRIPT_NAME="bashrc.project"
 CONDA_ENV="default" # =folder name
 RUN_COMMAND="saprot" # =folder name
 SHELL=bash
-CONDA_ENV_FILE="environment-conda-only.txt"
-PIP_ENV_FILE="environment.txt"
+CONDA_ENV_FILE="requirements-conda.txt"
+PIP_ENV_FILE="requirements.txt"
 CONDA_ENV_FOLDER="$(dirname $(dirname $CONDA_EXE) )/envs"
 
 BLUE="\[\e[94m\]"

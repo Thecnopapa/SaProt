@@ -1,6 +1,7 @@
 import os
 import yaml
 import glob
+import json
 
 
 # register all available models through *_model.py files
@@ -99,6 +100,9 @@ class ModelInterface:
         """
         sub_dirs = model_py_path.split(os.sep)
         cmd = f"from {'.' + '.'.join(sub_dirs[:-1])} import {sub_dirs[-1]}"
+        print(cmd)
         exec(cmd)
+        print(now_cls)
+        print(json.dumps(kwargs, indent=4))
 
         return now_cls(**kwargs)

@@ -13,13 +13,16 @@ from utils.module_loader import *
 def run(config):
     # Initialize a model
     model = load_model(config.model)
+    print(model)
 
     # for i, (name, param) in enumerate(model.named_parameters()):
     #     print(f"{i}: {name}", param.requires_grad, id(param))
     # return
 
     # Initialize a dataset
+    print(config.dataset)
     data_module = load_dataset(config.dataset)
+    print(data_module)
 
     # Initialize a trainer
     trainer = load_trainer(config)

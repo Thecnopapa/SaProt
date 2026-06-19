@@ -92,6 +92,7 @@ class SaprotBaseModel(AbstractModel):
 
     def initialize_model(self):
         # Initialize tokenizer
+        print(self.config_path)
         self.tokenizer = EsmTokenizer.from_pretrained(self.config_path)
 
         # Initialize different models according to task

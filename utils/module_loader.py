@@ -1,3 +1,4 @@
+import json
 import os
 import copy
 import pytorch_lightning as pl
@@ -22,6 +23,7 @@ def load_wandb(config):
 
 def load_model(config):
     # initialize model
+    print(config)
     model_config = copy.deepcopy(config)
     kwargs = model_config.pop('kwargs')
     model_config.update(kwargs)
@@ -30,9 +32,11 @@ def load_model(config):
 
 def load_dataset(config):
     # initialize dataset
+    print(config)
     dataset_config = copy.deepcopy(config)
     kwargs = dataset_config.pop('kwargs')
     dataset_config.update(kwargs)
+    print(json.dumps(dataset_config, indent=4))
     return DataInterface.init_dataset(**dataset_config)
 
 

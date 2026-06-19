@@ -3,7 +3,7 @@ setting:
   os_environ:
     WANDB_API_KEY: ~
     WANDB_RUN_ID: ~
-    CUDA_VISIBLE_DEVICES: 0,1,2,3,4,5,6,7
+    CUDA_VISIBLE_DEVICES: 0,1
     MASTER_ADDR: 127.0.0.1
     MASTER_PORT: 12315
     WORLD_SIZE: 1
@@ -18,8 +18,8 @@ model:
   model_py_path: saprot/saprot_lm_model
   kwargs:
 #    Arguments to initialize the specific class
-    config_path: weights/PLMs/SaProt_650M_AF2
-    load_pretrained: True
+    config_path: westlake-repl/SaProt_650M_AF2 #weights/PLMs/SaProt_650M_AF2
+    load_pretrained: True #True
 
 #    Arguments to initialize the basic class AbstractModel
   lr_scheduler_kwargs:
@@ -49,12 +49,12 @@ dataset:
     batch_size: 8
     num_workers: 8
 
-  train_lmdb: LMDB/AF2_Uniref50/foldseek/train
-  valid_lmdb: LMDB/AF2_Uniref50/foldseek/valid
-  test_lmdb: LMDB/AF2_Uniref50/foldseek/valid
+  train_lmdb: /localdata/iain/hf_cache/hub/datasets--westlake-repl--AF2_UniRef50/snapshots/e38840f71884e5a119caec6998cfd8b1a46dcce3/train #LMDB/AF2_Uniref50/foldseek/train
+  valid_lmdb: /localdata/iain/hf_cache/hub/datasets--westlake-repl--AF2_UniRef50/snapshots/e38840f71884e5a119caec6998cfd8b1a46dcce3/valid #LMDB/AF2_Uniref50/foldseek/valid
+  test_lmdb: /localdata/iain/hf_cache/hub/datasets--westlake-repl--AF2_UniRef50/snapshots/e38840f71884e5a119caec6998cfd8b1a46dcce3/valid #LMDB/AF2_Uniref50/foldseek/valid
 #    Arguments to initialize the specific class
   kwargs:
-    tokenizer: weights/PLMs/SaProt_650M_AF2
+    tokenizer: westlake-repl/SaProt_650M_AF2 #weights/PLMs/SaProt_650M_AF2
     max_length: 1024
     mask_ratio: 0.15
 

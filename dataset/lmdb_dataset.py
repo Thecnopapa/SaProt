@@ -44,6 +44,7 @@ class LMDBDataset(pl.LightningDataModule):
             self._close_lmdb()
             
         # open lmdb
+        print(path)
         self.env = lmdb.open(path, lock=False, map_size=_10TB)
         self.operator = self.env.begin()
     
@@ -70,6 +71,7 @@ class LMDBDataset(pl.LightningDataModule):
         dataset = copy.copy(self)
         dataset._init_lmdb(lmdb_path)
         setattr(dataset, "stage", stage)
+        print(dataset)
         
         return DataLoader(dataset, collate_fn=dataset.collate_fn, **self.dataloader_kwargs)
     

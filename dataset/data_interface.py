@@ -98,6 +98,8 @@ class DataInterface:
         """
 		sub_dirs = dataset_py_path.split(os.sep)
 		cmd = f"from {'.' + '.'.join(sub_dirs[:-1])} import {sub_dirs[-1]}"
+		print(cmd)
 		exec(cmd)
-		
+
+		print(now_cls)
 		return now_cls(**kwargs)
