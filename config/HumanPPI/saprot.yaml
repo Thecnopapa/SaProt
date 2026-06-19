@@ -3,7 +3,7 @@ setting:
   os_environ:
     WANDB_API_KEY: ~
     WANDB_RUN_ID: ~
-    CUDA_VISIBLE_DEVICES: 0,1,2,3,4,5,6,7
+    CUDA_VISIBLE_DEVICES: 0,1
     MASTER_ADDR: localhost
     MASTER_PORT: 12315
     WORLD_SIZE: 1
@@ -17,7 +17,7 @@ model:
   model_py_path: saprot/saprot_ppi_model
   kwargs:
 #    Arguments to initialize the specific class
-    config_path: weights/PLMs/SaProt_650M_AF2
+    config_path: westlake-repl/SaProt_650M_AF2
     load_pretrained: True
 
 #    Arguments to initialize the basic class AbstractModel
@@ -38,7 +38,7 @@ dataset:
 #    Arguments to initialize the basic class LMDBDataset
   dataset_py_path: saprot/saprot_ppi_dataset
   dataloader_kwargs:
-    batch_size: 4
+    batch_size: 1
     num_workers: 8
 
   train_lmdb: LMDB/HumanPPI/foldseek/train
@@ -46,7 +46,7 @@ dataset:
   test_lmdb: LMDB/HumanPPI/foldseek/test
 #    Arguments to initialize the specific class
   kwargs:
-    tokenizer: weights/PLMs/SaProt_650M_AF2
+    tokenizer: westlake-repl/SaProt_650M_AF2
     plddt_threshold: 70
 
 
@@ -56,12 +56,12 @@ Trainer:
   log_every_n_steps: 1
   strategy:
     find_unused_parameters: True
-  logger: True
+  logger: False
   enable_checkpointing: false
   val_check_interval: 0.1
   accelerator: gpu
-  devices: 8
+  devices: 2
   num_nodes: 1
-  accumulate_grad_batches: 2
+  accumulate_grad_batches: 1
   precision: 16
   num_sanity_val_steps: 0
